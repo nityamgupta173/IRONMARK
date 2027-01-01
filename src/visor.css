@@ -1,0 +1,241 @@
+/* IRONMARK P1 — First-Person Helmet Visor, Charge Arc, Lock-On Brackets, AI Comms */
+
+/* Top-right flight utility pills (Visor F5 + AI Voice Shift+M) */
+#hudControls{
+  position:absolute;top:3.2%;right:2.8%;z-index:4;
+  display:flex;gap:6px;align-items:center;pointer-events:auto;
+}
+body.course-active #hudControls{top:calc(3.2% + 42px)}
+#hudControls button{
+  height:30px;padding:0 10px;gap:6px;
+  font:800 .66rem/1 Display,Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:#d9edf8;background:rgba(7,11,17,.78);
+  border:1px solid rgba(56,232,255,.35);clip-path:var(--cut-sm);
+  backdrop-filter:blur(6px);pointer-events:auto;
+}
+#hudControls button:hover{color:#fff;border-color:var(--cyan);background:rgba(16,46,66,.9)}
+#hudControls button.on{color:#091118;background:var(--cyan);border-color:#e6fcff;box-shadow:0 0 14px rgba(56,232,255,.45)}
+#hudControls #aiVoiceToggle[data-persona=jarvis]{border-color:rgba(240,184,73,.55);color:var(--gold)}
+#hudControls #aiVoiceToggle[data-persona=off]{opacity:.55;border-color:var(--line-dim);color:var(--ink-mute)}
+#hudControls kbd{font:700 .6rem/1 Type,Arial,sans-serif;padding:2px 4px;background:rgba(255,255,255,.12);border:0;color:inherit}
+
+/* House Party slot next to Signature [8] */
+.equip>button.partySlot{
+  width:clamp(46px,3.8vw,68px);
+  background:linear-gradient(180deg,rgba(48,18,16,.9),rgba(18,8,10,.96));
+  border:1px solid rgba(240,184,73,.55);border-bottom:2px solid var(--crimson-hi);
+  color:#ffe9c8;
+}
+.equip>button.partySlot svg{color:var(--gold)}
+.equip>button.partySlot:hover{background:linear-gradient(180deg,rgba(98,28,22,.95),rgba(38,12,12,.98));color:#fff}
+.equip>button.partySlot.hot{background:linear-gradient(180deg,rgba(240,184,73,.88),rgba(176,84,18,.95));border-color:#fff;color:#110a04}
+.equip>button.partySlot.hot svg{color:#110a04}
+.equip>button.partySlot.cooling{opacity:.55;filter:saturate(.45)}
+
+/* Reticle Charge Ring (hold LMB) */
+#chargeRing{
+  position:absolute;left:50%;top:50%;width:56px;height:56px;
+  transform:translate(-50%,-50%) rotate(-90deg);
+  pointer-events:none;opacity:0;transition:opacity .12s;
+}
+#chargeRing.charging{opacity:1}
+#chargeRing circle.charge-bg{fill:none;stroke:rgba(56,232,255,.18);stroke-width:2.5}
+#chargeRing circle.charge-arc{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--cyan))}
+#chargeRing.full circle.charge-arc{stroke:var(--gold);filter:drop-shadow(0 0 10px var(--gold))}
+
+/* Multi-Target Missile Lock-On Brackets (hold 2) */
+#lockLayer{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.lock-box{
+  position:absolute;left:0;top:0;width:44px;height:44px;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.lock-box i{
+  position:absolute;inset:0;
+  border:2px solid var(--crimson-hi);
+  transform:rotate(45deg);
+  box-shadow:0 0 12px rgba(255,82,71,.7),inset 0 0 8px rgba(240,184,73,.35);
+  animation:lockPulse .38s ease-out;
+}
+.lock-box i::before{
+  content:"";position:absolute;inset:6px;
+  border:1px solid var(--gold);opacity:.85;
+}
+.lock-box span{
+  position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);
+  padding:2px 6px;white-space:nowrap;
+  font:800 .62rem/1 Display,Impact,sans-serif;letter-spacing:.12em;
+  color:#fff2dc;background:rgba(48,10,10,.88);border:1px solid var(--crimson-hi);
+}
+@keyframes lockPulse{
+  0%{transform:rotate(45deg) scale(1.9);opacity:.2}
+  100%{transform:rotate(45deg) scale(1);opacity:1}
+}
+
+/* AI Voice Comms Caption Strip */
+#aiComms{
+  position:fixed;top:15.5%;left:50%;transform:translateX(-50%);z-index:4;
+  display:flex;align-items:center;gap:10px;
+  max-width:min(520px,86vw);padding:7px 14px;
+  background:linear-gradient(90deg,rgba(6,16,24,.9),rgba(8,14,22,.82));
+  border:1px solid rgba(56,232,255,.45);border-inline-start:3px solid var(--cyan);
+  clip-path:var(--cut-sm);pointer-events:none;
+  box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 18px rgba(56,232,255,.15);
+}
+#aiComms[data-persona=jarvis]{border-color:rgba(240,184,73,.55);border-inline-start-color:var(--gold);box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 18px rgba(240,184,73,.16)}
+#aiComms .ai-tag{
+  font:800 .64rem/1 Display,Impact,sans-serif;letter-spacing:.18em;color:var(--cyan);
+  padding-right:9px;border-right:1px solid rgba(162,196,222,.3);white-space:nowrap;
+}
+#aiComms[data-persona=jarvis] .ai-tag{color:var(--gold)}
+#aiComms .ai-msg{
+  font:600 .76rem/1.25 Type,Arial,sans-serif;color:#eef7ff;letter-spacing:.03em;
+}
+body.visor-on #aiComms{top:calc(4.2vh + 86px)}
+body.visor-on #status{top:calc(4.2vh + 60px)}
+body.visor-on #meter19:not([hidden]){top:96px;right:14px;bottom:auto;left:auto;transform:none}
+
+/* First-Person Helmet Visor HUD */
+#visorHud{
+  --visor-accent:#38e8ff;
+  position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+  color:var(--visor-accent);
+}
+body.visor-on .hudFrame{opacity:.08}
+body.visor-on .suitinfo{opacity:.0;pointer-events:none}
+body.visor-on #bottom .meters{opacity:0;pointer-events:none}
+#visorHud .visor-bezel{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 84% 78% at 50% 50%,transparent 52%,rgba(4,9,15,.45) 78%,rgba(2,5,10,.92) 100%),
+    repeating-linear-gradient(to bottom,rgba(56,232,255,.022) 0 1px,transparent 1px 4px);
+}
+#visorHud .visor-frost{
+  position:absolute;inset:0;opacity:0;transition:opacity .2s;
+  background:
+    radial-gradient(ellipse 68% 64% at 50% 50%,transparent 44%,rgba(170,235,255,.32) 78%,rgba(218,248,255,.78) 100%);
+}
+#visorHud.critical .visor-bezel{
+  box-shadow:inset 0 0 90px rgba(230,43,38,.55);
+  animation:visorCrit .7s ease-in-out infinite alternate;
+}
+@keyframes visorCrit{from{opacity:.78}to{opacity:1}}
+
+.visor-glass{position:absolute;inset:0;will-change:transform}
+
+/* Curved helmet cheek/brow arcs */
+.visor-arc{
+  position:absolute;width:44vw;height:78vh;top:11vh;
+  border:1.5px solid color-mix(in srgb,var(--visor-accent) 42%,transparent);
+  border-radius:50%;opacity:.55;
+}
+.visor-arc.left{left:-31vw;border-left-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+.visor-arc.right{right:-31vw;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+
+/* Compass tape (top center) */
+.visor-compass{
+  position:absolute;top:4.2vh;left:50%;transform:translateX(-50%);
+  width:min(320px,38vw);height:34px;overflow:hidden;
+  border-bottom:1.5px solid color-mix(in srgb,var(--visor-accent) 60%,transparent);
+  background:linear-gradient(180deg,rgba(4,12,20,.65),transparent);
+  mask-image:linear-gradient(90deg,transparent,black 18%,black 82%,transparent);
+}
+.visor-compass-track{
+  position:absolute;top:0;left:50%;height:100%;width:0;
+}
+.visor-compass-track i{
+  position:absolute;bottom:0;width:1px;height:7px;background:var(--visor-accent);opacity:.6;
+  transform:translateX(-50%);
+}
+.visor-compass-track i.maj{height:12px;width:1.5px;opacity:1}
+.visor-compass-track i span{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  font:800 .64rem/1 Display,Impact,sans-serif;letter-spacing:.1em;font-style:normal;
+  color:var(--visor-accent);white-space:nowrap;
+}
+.visor-compass-track i.maj span{color:#f2fbff;font-size:.72rem}
+.visor-hdg{
+  position:absolute;top:calc(4.2vh + 36px);left:50%;transform:translateX(-50%);
+  font:800 .72rem/1 Display,Impact,sans-serif;letter-spacing:.16em;
+  color:#fff;padding:2px 8px;
+  border:1px solid color-mix(in srgb,var(--visor-accent) 65%,transparent);
+  background:rgba(6,14,22,.82);
+}
+
+/* Pitch ladder (center) */
+.visor-pitch-clip{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(360px,46vw);height:min(280px,42vh);overflow:hidden;
+  mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,black 50%,transparent 100%);
+}
+.visor-pitch-ladder{position:absolute;left:50%;top:50%;width:260px;height:0}
+.pl-row{
+  position:absolute;left:50%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;gap:6px;opacity:.62;
+  font:700 .6rem/1 Display,Impact,sans-serif;color:var(--visor-accent);
+}
+.pl-row[data-deg="75"]{top:-337.5px}.pl-row[data-deg="60"]{top:-270px}.pl-row[data-deg="45"]{top:-202.5px}
+.pl-row[data-deg="30"]{top:-135px}.pl-row[data-deg="15"]{top:-67.5px}.pl-row[data-deg="0"]{top:0}
+.pl-row[data-deg="-15"]{top:67.5px}.pl-row[data-deg="-30"]{top:135px}.pl-row[data-deg="-45"]{top:202.5px}
+.pl-row[data-deg="-60"]{top:270px}.pl-row[data-deg="-75"]{top:337.5px}
+.pl-row b{display:block;width:44px;height:1px;background:var(--visor-accent)}
+.pl-row.neg b{background:repeating-linear-gradient(90deg,var(--visor-accent) 0 6px,transparent 6px 10px)}
+.pl-row.horizon{opacity:.9}
+.pl-row.horizon b{width:76px;height:1.5px}
+.pl-row span{display:block;width:62px}
+.pl-row em{font-style:normal;width:16px;text-align:center}
+
+/* Left & Right optical tapes */
+.visor-tape{
+  position:absolute;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:5px;padding:10px 12px;
+  min-width:108px;
+  background:linear-gradient(90deg,rgba(4,12,20,.62),transparent);
+  border-color:color-mix(in srgb,var(--visor-accent) 62%,transparent);
+}
+.visor-tape.left{left:5vw;border-left:2px solid}
+.visor-tape.right{right:5vw;text-align:right;align-items:flex-end;border-right:2px solid;background:linear-gradient(270deg,rgba(4,12,20,.62),transparent)}
+.visor-tape small{font:700 .58rem/1 Type,Arial,sans-serif;letter-spacing:.18em;color:#b8d7e8}
+.visor-tape strong{font:800 clamp(1.6rem,3.4vh,2.4rem)/1 Display,Impact,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.visor-mach,.visor-vspd{font:800 .7rem/1 Display,Impact,sans-serif;letter-spacing:.14em;color:var(--visor-accent)}
+.visor-mach.hot{color:var(--gold);text-shadow:0 0 10px var(--gold)}
+
+/* Slim vertical Reactor & Integrity arcs */
+.visor-bars{
+  position:absolute;top:50%;transform:translateY(-50%);
+  display:flex;gap:7px;align-items:flex-end;height:140px;
+}
+.visor-bars.left{left:2.4vw}
+.visor-bars.right{right:2.4vw}
+.vbar{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.vbar i{position:relative;display:block;width:6px;flex:1;background:rgba(16,32,48,.75);border:1px solid color-mix(in srgb,var(--visor-accent) 36%,transparent);overflow:hidden}
+.vbar i span{position:absolute;inset:0;transform-origin:bottom;background:var(--visor-accent);box-shadow:0 0 10px var(--visor-accent)}
+.vbar.hp i span{background:linear-gradient(0deg,var(--crimson),var(--gold));box-shadow:0 0 10px var(--gold)}
+.vbar b{font:800 .58rem/1 Display,Impact,sans-serif;color:#d8ecf8;font-variant-numeric:tabular-nums}
+
+/* Status chips & alerts inside visor */
+.visor-meta{
+  position:absolute;top:4.2vh;left:5vw;display:flex;gap:6px;align-items:center;
+  font:800 .66rem/1 Display,Impact,sans-serif;letter-spacing:.16em;
+}
+.visor-meta span{padding:4px 8px;background:rgba(6,14,22,.78);border:1px solid color-mix(in srgb,var(--visor-accent) 45%,transparent)}
+.visor-locks{color:#ffe0dc!important;border-color:var(--crimson-hi)!important;background:rgba(66,14,14,.85)!important}
+.visor-party{color:var(--gold)!important;border-color:var(--gold)!important}
+.visor-alert{
+  position:absolute;top:24vh;left:50%;transform:translateX(-50%);
+  padding:5px 14px;font:800 .78rem/1 Display,Impact,sans-serif;letter-spacing:.2em;
+  color:#fff3dc;background:rgba(76,12,12,.88);border:1px solid var(--crimson-hi);
+  clip-path:var(--cut-sm);box-shadow:0 0 18px rgba(230,43,38,.55);
+  animation:visorCrit .55s ease-in-out infinite alternate;
+}
+
+@media(max-width:1024px){
+  .visor-compass{width:min(290px,34vw)}
+}
+@media(max-width:860px){
+  .visor-tape{min-width:78px;padding:7px 8px}
+  .visor-tape.left{left:7vw}.visor-tape.right{right:7vw}
+  .visor-bars{height:104px}
+  .visor-arc{display:none}
+  #hudControls button kbd{display:none}
+}

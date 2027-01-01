@@ -1,0 +1,159 @@
+/* IRONMARK P2 — Power Distribution Triangle, Boss HUD, Rescue Tracker */
+
+/* Compact clickable Power Distribution Triangle next to the left meters */
+#powerTri{
+  --pt-color:#38e8ff;
+  position:absolute;bottom:calc(100% + 10px);left:0;z-index:4;
+  width:56px;height:66px;padding:4px 4px 3px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:rgba(7,11,17,.82);border:1px solid color-mix(in srgb,var(--pt-color) 50%,transparent);
+  clip-path:var(--cut-sm);backdrop-filter:blur(6px);pointer-events:auto;
+}
+#powerTri:hover{background:rgba(14,24,36,.92);border-color:var(--pt-color)}
+#powerTri svg{width:42px;height:38px}
+#powerTri polygon{fill:rgba(56,232,255,.06);stroke:rgba(162,196,222,.45);stroke-width:1.4}
+#powerTri .pt-v{font:800 7px/1 Display,Impact,sans-serif;fill:#9eb4c8;text-anchor:middle}
+#powerTri .pt-dot{fill:var(--pt-color);filter:drop-shadow(0 0 5px var(--pt-color));transition:cx .2s,cy .2s}
+#powerTri .pt-label{font:800 .6rem/1 Display,Impact,sans-serif;letter-spacing:.14em;color:var(--pt-color)}
+body.visor-on #powerTri{left:0;bottom:calc(100% + 10px);top:auto}
+
+/* Boss Health & Phase HUD — sits cleanly below the entire top bar at every width */
+#bossHud{
+  position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:4;
+  width:min(420px,56vw);padding:7px 12px 8px;
+  background:linear-gradient(135deg,rgba(28,10,10,.92),rgba(12,6,8,.9));
+  border:1px solid rgba(255,90,62,.6);border-top:2px solid #ff4b2b;
+  clip-path:var(--cut-sm);pointer-events:none;
+  box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 18px rgba(230,43,38,.25);
+}
+body.boss-active #status{top:122px}
+body.boss-active #aiComms{top:148px}
+#bossHud .boss-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px}
+#bossHud strong{font:800 .86rem/1 Display,Impact,sans-serif;letter-spacing:.14em;color:#fff}
+#bossHud .boss-phase{font:800 .62rem/1 Display,Impact,sans-serif;letter-spacing:.16em;color:var(--gold)}
+#bossHud .boss-dist{font:700 .66rem/1 Type,Arial,sans-serif;color:#ff9b88}
+#bossHud .boss-track{height:7px;background:rgba(255,255,255,.1);transform:skewX(-18deg);overflow:hidden;border:1px solid rgba(255,100,70,.35)}
+#bossHud .boss-hp-fill{height:100%;transform-origin:left;background:linear-gradient(90deg,#e62b26,#ff922e,#ffe07a);transition:transform .12s}
+#bossHud .boss-warn{margin-top:5px;text-align:center;font:800 .64rem/1 Display,Impact,sans-serif;letter-spacing:.2em;color:#ffe69c;animation:waterPulse .35s ease-in-out infinite alternate}
+body.visor-on #bossHud{top:calc(4.2vh + 126px)}
+
+/* Rescue Event Tracker — docked cleanly in the lower-left lane clear of #status & #aiComms */
+#rescueHud{
+  position:fixed;top:auto;bottom:192px;left:2.8%;z-index:4;
+  width:min(220px,30vw);padding:7px 11px 8px;
+  background:rgba(6,24,22,.88);border:1px solid rgba(62,245,168,.55);border-inline-start:3px solid #3ef5a8;
+  clip-path:var(--cut-sm);pointer-events:none;
+}
+#aiComms{max-width:min(440px,46vw)}
+#rescueHud .res-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:4px}
+#rescueHud .res-title{font:800 .66rem/1 Display,Impact,sans-serif;letter-spacing:.14em;color:#b8ffe2}
+#rescueHud .res-dist{font:700 .66rem/1 Type,Arial,sans-serif;color:#3ef5a8}
+#rescueHud .res-track{height:5px;background:rgba(255,255,255,.12);transform:skewX(-18deg);overflow:hidden}
+#rescueHud .res-fill{height:100%;transform-origin:left;background:linear-gradient(90deg,#25c9b0,#3ef5a8)}
+
+/* Make top-right controls stay crisp at narrow width with Boss/Rescue pills */
+#hudControls{flex-wrap:wrap;justify-content:flex-end;max-width:46vw;gap:4px}
+body.visor-on #hudControls{max-width:190px}
+#hudControls #bossToggle{border-color:rgba(255,90,62,.55);color:#ffd2c8}
+#hudControls #bossToggle.on{background:var(--crimson);color:#fff;border-color:#ffaa90}
+#hudControls #rescueToggle{border-color:rgba(62,245,168,.55);color:#c4ffe6}
+#hudControls #rescueToggle.on{background:#189e72;color:#fff;border-color:#7dffcb}
+
+@media(max-width:860px){
+  #powerTri{left:0;bottom:calc(100% + 8px);width:48px;height:56px}
+  #bossHud{width:min(320px,80vw)}
+}
+
+/* Tactical HUD Cursor Mode (` key) — live mouse clicking without pausing! */
+.equip{position:relative;z-index:4}
+body.cursor-mode,body.cursor-mode #hud{cursor:default!important}
+body.cursor-mode #hudControls button,
+body.cursor-mode #powerTri,
+body.cursor-mode #sigSkill,
+body.cursor-mode #partySkill{
+  box-shadow:0 0 0 1.5px var(--cyan),0 0 14px rgba(56,232,255,.35)!important;
+}
+#cursorToggle.on{color:#091118!important;background:var(--cyan)!important;border-color:#e6fcff!important}
+#cursorToggle.on kbd{background:rgba(6,16,24,.22)!important;color:#050e16!important}
+body:not([data-mode=play]) #visorHud,
+body:not([data-mode=play]) #bossHud,
+body:not([data-mode=play]) #rescueHud,
+body:not([data-mode=play]) #veronicaHud,
+body:not([data-mode=play]) #aiComms,
+body:not([data-mode=play]) #cursorBanner,
+body:not([data-mode=play]) #meter19{display:none!important}
+
+/* Veronica 30-second Hulkbuster Overdrive buff bar */
+#veronicaHud{
+  position:fixed;bottom:108px;left:50%;transform:translateX(-50%);z-index:4;
+  width:min(340px,62vw);padding:7px 12px 8px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(48,14,12,.92),rgba(18,8,8,.92));
+  border:1px solid var(--gold);border-top:2px solid var(--crimson-hi);
+  clip-path:var(--cut-sm);
+  box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 22px rgba(240,184,73,.35);
+}
+#veronicaHud .ver-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+#veronicaHud strong{font:800 .72rem/1 Display,Impact,sans-serif;letter-spacing:.14em;color:#fff}
+#veronicaHud span{font:700 .58rem/1 Type,Arial,sans-serif;letter-spacing:.12em;color:var(--gold)}
+#veronicaHud b{font:800 .76rem/1 Display,Impact,sans-serif;color:var(--cyan);font-variant-numeric:tabular-nums}
+#veronicaHud .ver-track{height:6px;background:rgba(255,255,255,.12);transform:skewX(-18deg);overflow:hidden}
+#veronicaHud .ver-fill{height:100%;transform-origin:left;background:linear-gradient(90deg,var(--crimson),var(--gold),var(--cyan))}
+#cursorBanner{
+  position:fixed;bottom:108px;left:50%;transform:translateX(-50%);z-index:5;
+  padding:6px 14px;white-space:nowrap;pointer-events:none;
+  font:800 .68rem/1 Display,Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:#e8fcff;background:rgba(5,18,28,.9);border:1px solid var(--cyan);
+  clip-path:var(--cut-sm);box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 16px rgba(56,232,255,.28);
+}
+#cursorBanner kbd{font:700 .66rem/1 Type,Arial,sans-serif;padding:2px 5px;background:var(--cyan);color:#06121c;border:0;margin:0 3px}
+
+/* [Y] House Party mid-air suit-hop pill */
+#hopHint{
+  position:absolute;bottom:calc(100% + 8px);right:0;z-index:5;
+  padding:5px 10px;white-space:nowrap;pointer-events:none;
+  font:800 .66rem/1 Display,Impact,sans-serif;letter-spacing:.15em;
+  color:#150f06;background:linear-gradient(90deg,#f0b849,#ffd978);
+  border:1px solid #fff3c8;clip-path:var(--cut-sm);
+  box-shadow:0 0 16px rgba(240,184,73,.45);
+}
+
+/* Pause Menu quick tactical toggles (click anything even when paused via Esc!) */
+#pauseQuick{
+  display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;width:100%;max-width:440px;
+}
+#pauseQuick button{
+  flex:1 1 auto;min-height:34px;padding:0 10px;
+  font:800 .68rem/1 Display,Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+  color:#dcecf8;background:rgba(12,20,30,.88);border:1px solid var(--line-arc);
+  clip-path:var(--cut-sm);
+}
+#pauseQuick button:hover{color:#fff;background:rgba(24,52,72,.95);border-color:var(--gold)}
+#pauseQuick button.on{background:var(--crimson);color:#fff;border-color:var(--gold)}
+
+/* Narrow-viewport top HUD polish (no collision with ?fps=1 or Boss bar) */
+@media(max-width:1100px){
+  body[data-mode=play] #meter19:not([hidden]){top:92px;right:8px;bottom:auto;left:auto;transform:none;width:136px;padding:6px 8px 5px}
+  #bossHud{top:72px;width:min(340px,62vw)}
+  body.boss-active #status{top:126px}
+  body.boss-active #aiComms{top:152px}
+}
+
+/* Seamless City-Switch Warp Transition Overlay */
+#cityWarp{
+  position:fixed;inset:0;z-index:99;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 45%,rgba(12,42,60,.94),rgba(4,7,11,.98) 72%);
+  opacity:0;transition:opacity .26s ease;pointer-events:auto;
+}
+#cityWarp.active{opacity:1}
+#cityWarp .warp-card{
+  display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;
+  padding:28px 40px;max-width:min(460px,88vw);
+  border:1px solid var(--cyan);border-top:3px solid var(--crimson);
+  background:rgba(7,12,18,.92);clip-path:var(--cut);
+  box-shadow:0 24px 80px rgba(0,0,0,.8),0 0 36px rgba(56,232,255,.22);
+}
+#cityWarp small{font:800 .68rem/1 Display,Impact,sans-serif;letter-spacing:.22em;color:var(--gold)}
+#cityWarp strong{font:800 clamp(1.8rem,4.4vw,2.8rem)/1 Display,Impact,sans-serif;letter-spacing:.1em;color:#fff}
+#cityWarp span{font:600 .8rem/1.35 Type,Arial,sans-serif;color:#b2cae0}
+#cityWarp i{display:block;width:180px;height:3px;margin-top:8px;background:linear-gradient(90deg,transparent,var(--cyan),var(--gold),transparent);animation:warpScan .75s linear infinite}
+@keyframes warpScan{from{transform:translateX(-40%)}to{transform:translateX(40%)}}

@@ -1,0 +1,45 @@
+@font-face{font-family:Type;font-weight:600;src:url('UI_FONT')}
+@font-face{font-family:Bold;font-weight:800;src:url('DISPLAY_FONT')}
+:root{--cyan:#38e8ff;--gold:#f0b849;--crimson:#e62b26;--cut:polygon(0 7px,7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)}
+*{box-sizing:border-box}
+body{margin:0;color:#f4f7fb;background:#07090d;font:600 .88rem Type,Arial,sans-serif;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,main,footer{position:absolute;left:3.5vw;right:3.5vw;pointer-events:none}
+header{top:3.2vh;border-bottom:1px solid rgba(162,196,222,.18);padding-bottom:1.2vh}
+main{top:14vh;bottom:16vh}
+footer{bottom:3.6vh}
+header>div{display:flex;align-items:center}
+header .wordmark{width:clamp(130px,13vw,210px);height:auto}
+b,#time{color:var(--gold)}
+header small{margin-left:14px;border-left:2px solid var(--crimson);padding-left:12px}
+small,.tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.16em;color:#9eb0c2}
+button,select,a,input{pointer-events:all;color:inherit;cursor:pointer;font:700 .78rem Type;text-decoration:none}
+button,select,a{border:1px solid rgba(162,196,222,.28);background:rgba(12,16,23,.92);clip-path:var(--cut);padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+a:hover,button:hover,select:hover{border-color:var(--cyan);color:var(--cyan)}
+button[aria-pressed=true],#run{color:#fff;background:linear-gradient(115deg,#e62b26,#a81412);border-color:#ff907e}
+aside{width:clamp(240px,24vw,380px);padding:14px 16px;background:rgba(8,11,16,.84);border:1px solid rgba(162,196,222,.22);border-inline-start:3px solid var(--crimson);clip-path:var(--cut);backdrop-filter:blur(8px)}
+select{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:.9rem;padding:10px 30px 10px 12px;margin-top:8px;appearance:none;-webkit-appearance:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2338e8ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:11px 7px}
+select::picker-icon{display:none}
+selectedcontent{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+option,optgroup{background:#0f141c}
+h1{font:800 clamp(1.9rem,3.4vw,3.4rem)/1.02 Bold;margin:4px 0 8px;text-transform:uppercase}
+p{font-size:.76rem;color:#a8bccf;line-height:1.5;max-width:30ch;margin:10px 0 0}
+#suit{font-size:.86rem;flex:1;min-width:50px;margin:0}
+section{margin-top:3vh}
+#compare{display:flex;align-items:center;width:100%;margin-top:8px;gap:6px;padding:9px 11px;font-size:.72rem}
+#otherSuit{color:var(--gold)}
+#compare kbd{font:inherit;margin-left:auto;border:1px solid rgba(56,232,255,.45);color:var(--cyan);padding:1px 5px}
+#pose{position:absolute;right:0;top:0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+footer{padding-top:1.6vh;border-top:1px solid rgba(162,196,222,.2)}
+#track{flex:1;min-width:70px;accent-color:var(--cyan)}
+#time{font-variant-numeric:tabular-nums;width:100px;text-align:right}
+#rate{margin:0;width:96px;font-size:.76rem;padding:8px 26px 8px 10px;background-position:right 8px center}
+#run{min-width:90px}
+#fail{position:fixed;left:30vw;bottom:8em;color:#ff8066}
+header .credits{pointer-events:auto;font:12px system-ui;color:#b8cbd8;display:inline-flex;align-items:center;gap:5px}
+header .credits a{display:inline;padding:0;border:0;background:none;color:var(--cyan);box-shadow:none;clip-path:none;text-decoration:underline}
+@media(max-width:850px){footer,.row{gap:4px}button,a,select{padding:8px 10px}select{padding-right:26px}#rate{width:82px;padding:8px 24px 8px 8px}#time{width:auto}#run{min-width:60px}#pose{grid-template-columns:1fr}}
+@media(max-width:720px){header .credits{position:absolute;top:100%;left:0}}
+@media(max-aspect-ratio:1/1){main{top:12vh}aside{width:62vw}aside h1,aside small,aside p{display:none}#time{display:none}header small{display:none}}

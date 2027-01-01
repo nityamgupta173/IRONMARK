@@ -1,0 +1,65 @@
+{
+  "name": "ironmark",
+  "private": true,
+  "version": "0.36.0",
+  "type": "module",
+  "main": "desktop/main.js",
+  "scripts": {
+    "setup": "npm ci --ignore-scripts --include=dev --no-audit --no-fund && npm run build && npm run check",
+    "create-game": "node scripts/kit.mjs create-game",
+    "install-skill": "node scripts/kit.mjs install-skill",
+    "test:kit": "node test/kit.mjs",
+    "build": "node scripts/build.mjs",
+    "build:web": "node scripts/build.mjs",
+    "build:desktop": "node scripts/build.mjs && electron-builder --win dir && node scripts/zip-desktop.mjs",
+    "build:all": "node scripts/build.mjs && node scripts/verify.mjs && electron-builder --win dir && node scripts/zip-desktop.mjs",
+    "desktop:dev": "node scripts/build.mjs && electron .",
+    "build:test": "node scripts/build.mjs --test",
+    "test": "node scripts/test.mjs",
+    "test:browser": "node scripts/test.mjs --browser",
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/oxanium": "^5.3.1",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "^1.56.1"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "IRONMARK — Iron Man Hall of Armor flight sandbox with 27 MCU movie armors, destructible city blocks, and breach combat (modified from AEGIS by Mnilax).",
+  "author": "Mnilax (https://x.com/mnilax)",
+  "homepage": "https://aegis.mnimiy.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mnilax/aegis.git"
+  },
+  "build": {
+    "appId": "com.ironmark.game",
+    "productName": "IRONMARK",
+    "asar": false,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**",
+      "dist/**",
+      "LICENSE",
+      "CREDITS.md"
+    ],
+    "win": {
+      "target": [
+        "dir",
+        "zip"
+      ],
+      "icon": "desktop/icon.png",
+      "signAndEditExecutable": false
+    }
+  }
+}

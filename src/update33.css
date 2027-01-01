@@ -1,0 +1,6 @@
+body:not([data-mode=home]) #invasion,body:not([data-mode=pause]) #meridian{display:none!important}
+#menu .actions #invasion i{color:#e6a8ff;border-color:rgba(196,120,255,.45)}
+#menu .actions #invasion:is(:hover,:focus-visible){border-color:#d590ff}
+#menu .actions #meridian i{color:#38e8ff}
+body.encounter33 .vital{display:block}
+body.encounter33 #hints{display:none}
